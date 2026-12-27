@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152b38">
+  <title>RouteBack 前台实验</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">ROUTEBACK · WEB LAB</p><h1>前台路线实验</h1><p>用 iPhone Safari 测试运动数据与示意轨迹。</p></header>
+    <aside class="warning"><strong>实验用途，不是导航</strong><br>路线和步数均为估计，方向可能不准确。请在安全区域测试，勿用于找车或判断楼层。</aside>
+    <section class="card"><h2>1. 开始采集</h2><p>保持页面在前台、屏幕亮起。首次使用请点击按钮并允许运动与方向权限。</p>
+      <label for="stride">估计步长（米）</label><input id="stride" type="number" inputmode="decimal" min="0.2" max="1.5" step="0.05" value="0.65">
+      <div class="actions"><button id="start">授权并开始</button><button id="stop" class="secondary" disabled>停止记录</button></div><p id="status" role="status" aria-live="polite">准备就绪，尚未采集。</p></section>
+    <section class="card"><h2>2. 查看数据</h2><div class="metrics"><div><span>运动采样</span><strong id="samples">0</strong></div><div><span>平均采样率</span><strong id="rate">—</strong></div><div><span>估计步数</span><strong id="steps">0</strong></div><div><span>方向数据</span><strong id="heading">等待</strong></div></div>
+      <p class="muted">步数为网页算法的粗略估计，不是系统计步。轨迹依赖方向数据；手机姿态变化和磁场干扰均会影响结果。</p>
+      <div class="canvas-wrap"><canvas id="track" width="680" height="440" aria-label="相对路线示意图"></canvas></div><p id="trackNote" class="muted">起点位于画布中心；此图不是地图。</p></section>
+    <section class="card"><h2>3. 导出与反馈</h2><p>停止后导出 JSON，包含传感器数据、可见性变化与实验配置。文件保存在你的设备上，不会自动上传。</p><button id="export" class="secondary" disabled>下载实验数据</button><p class="muted">网页不读取气压计或系统计步，不验证跨楼层及后台连续记录。</p></section>
+    <footer>RouteBack Core · 前台实验版</footer>
+  </main>
+</body>
+</html>
